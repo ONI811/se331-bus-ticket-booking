@@ -169,3 +169,8 @@ The frontend build is generated in `client/dist`. For deployment, serve that sta
 - Booking uses a SQLite transaction and a unique active-seat index to avoid duplicate seat allocation.
 - Use a strong, private `JWT_SECRET` in `.env` before deployment.
 - This is a local academic project, not a production ticketing platform. For production, use HTTPS, secure rate limiting, robust account recovery, database backups and stronger operational monitoring.
+
+## Troubleshooting (macOS / Node version)
+- `better-sqlite3` fails to install on very new Node versions (e.g. Node 26). Use **Node 20 LTS**: `nvm install 20 && nvm use 20`.
+- Do not keep spaces in the project folder name (e.g. `Bus Ticket Booking `); the native build breaks on them. Use `bus-ticket-booking`.
+- On macOS use `cp .env.example .env` (not `Copy-Item`).
