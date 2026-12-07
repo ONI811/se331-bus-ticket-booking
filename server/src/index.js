@@ -1,0 +1,26 @@
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import authRoutes from "./routes/auth.js";
+import routeRoutes from "./routes/routes.js";
+import tripRoutes from "./routes/trips.js";
+import bookingRoutes from "./routes/bookings.js";
+import adminRoutes from "./routes/admin.js";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.resolve(here, "../..");
+dotenv.config({ path: path.join(projectRoot, ".env") });
+const app=express();
+app.use(cors({origin:process.env.CLIENT_ORIGIN||"http://localhost:5173"}));
+app.use(express.json({limit:"100kb"}));
+app.get("/api/health",(req,res)=>res.json({status:"ok",service:"SE331 Bus Ticket Booking API"}));
+app.use("/api/auth",authRoutes);
+app.use("/api/routes",routeRoutes);
+app.use("/api/trips",tripRoutes);
+app.use("/api/bookings",bookingRoutes);
+app.use("/api/admin",adminRoutes);
+app.use((err,req,res,next)=>{console.error(err);res.status(500).json({error:"Internal server error."});});
+const port=Number(process.env.PORT||4000);
+app.listen(port,()=>console.log(`GoBus API listening at http://localhost:${port}`));
